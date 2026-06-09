@@ -1,0 +1,148 @@
+TIC-TAC-TOE (Optimized for MINIMAX + ALPHA-BETA)
+
+CONSTANTS:
+X ← "X"      // AI
+O ← "O"      // Human
+EMPTY ← " "
+
+==================================================
+
+FUNCTION CHECK_WINNER(board)
+
+START
+1. Define all winning patterns (rows, columns, diagonals)
+2. Loop through each pattern (a, b, c)
+3. If board[a] is not EMPTY AND board[a] = board[b] = board[c]
+4.     Return that symbol (X or O)
+5. End loop
+6. Return NONE
+END
+
+==================================================
+
+FUNCTION IS_FULL(board)
+
+START
+1. Loop through each cell in board
+2. If any cell is EMPTY
+3.     Return FALSE
+4. End loop
+5. Return TRUE
+END
+
+==================================================
+
+FUNCTION MINIMAX(board, isMaximizing, alpha, beta)
+
+START
+1. winner ← CHECK_WINNER(board)
+
+2. If winner = X → return 1
+3. If winner = O → return -1
+4. If board is full → return 0
+
+5. If isMaximizing = TRUE then
+6.     bestScore ← -∞
+7.     Loop i from 0 to 8
+8.         If board[i] is EMPTY
+9.             Place X at board[i]
+10.            score ← MINIMAX(board, FALSE, alpha, beta)
+11.            Undo move (set board[i] back to EMPTY)
+12.            bestScore ← max(bestScore, score)
+13.            alpha ← max(alpha, bestScore)
+14.            If beta ≤ alpha
+15.                Break loop (prune)
+16.     End loop
+17.     Return bestScore
+
+18. Else (minimizing player)
+19.     bestScore ← +∞
+20.     Loop i from 0 to 8
+21.         If board[i] is EMPTY
+22.             Place O at board[i]
+23.             score ← MINIMAX(board, TRUE, alpha, beta)
+24.             Undo move
+25.             bestScore ← min(bestScore, score)
+26.             beta ← min(beta, bestScore)
+27.             If beta ≤ alpha
+28.                 Break loop (prune)
+29.     End loop
+30.     Return bestScore
+END
+
+==================================================
+
+FUNCTION BEST_AI_MOVE(board)
+
+START
+1. bestScore ← -∞
+2. bestMove ← NONE
+
+3. Loop i from 0 to 8
+4.     If board[i] is EMPTY
+5.         Place X at board[i]
+6.         score ← MINIMAX(board, FALSE, -∞, +∞)
+7.         Undo move
+8.         If score > bestScore
+9.             bestScore ← score
+10.            bestMove ← i
+11. End loop
+
+12. Return bestMove
+END
+
+==================================================
+
+FUNCTION HUMAN_MOVE(board)
+
+START
+1. Repeat until valid input
+2.     Ask user for a number (1–9)
+3.     Convert to index (choice - 1)
+4.     If input invalid → ask again
+5.     If position already taken → ask again
+6.     Place O on board
+END
+
+==================================================
+
+FUNCTION AI_MOVE(board)
+
+START
+1. move ← BEST_AI_MOVE(board)
+2. Place X on board[move]
+3. Print chosen position
+END
+
+==================================================
+
+FUNCTION PLAY_GAME()
+
+START
+1. Create empty board (9 spaces)
+2. Print welcome message
+3. currentPlayer ← O
+
+4. Repeat until game ends
+5.     Show board
+
+6.     winner ← CHECK_WINNER(board)
+
+7.     If winner = X → print "AI wins" and stop
+8.     If winner = O → print "You win" and stop
+9.     If board is full → print "Draw" and stop
+
+10.    If currentPlayer = O
+11.        HUMAN_MOVE(board)
+12.        currentPlayer ← X
+13.    Else
+14.        AI_MOVE(board)
+15.        currentPlayer ← O
+
+END
+
+==================================================
+
+PROGRAM START
+1. Call PLAY_GAME()
+END
